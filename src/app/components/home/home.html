@@ -1,0 +1,42 @@
+<div class="container my-5">
+
+  <h1 class="mb-3">Quiz Open Trivia DB</h1>
+
+  <form (ngSubmit)="startQuiz()" [formGroup]="formulaire">
+    <label>
+      Catégorie :
+      <select 
+      name="category"
+      class="form-control"
+      formControlName="category"
+      [class.is-invalid]="this.formulaire.get('category')?.touched && this.formulaire.get('category')?.invalid"
+      required
+      >
+        <!-- Exemple d'appel d'une propriété listeCategories déclarée avec signal -->
+        <!-- La propriété, appelée de cette manière, se mettra à jour automatiquement au moindre changement. -->
+        @for(categorie of listeCategories(); track categorie.id) {
+          <option [value]="categorie.id">
+            {{ categorie.name }}
+          </option>
+        }
+
+      </select>
+      @if(this.formulaire.get('category')?.touched && this.formulaire.get('category')?.hasError('required')) {
+        <span class="alert text-danger">La catégorie est obligatoire</span>
+      }
+    </label>
+
+    <label>
+      Nombre de questions :
+      <input type="number" min="1" max="10" name="amount" class="form-control" formControlName="amount" 
+      [class.is-invalid]="this.formulaire.get('amount')?.touched && this.formulaire.get('amount')?.invalid">
+
+      @if(this.formulaire.get('amount')?.touched && this.formulaire.get('amount')?.hasError('required')) {
+        <span class="alert text-danger">La quantité de questions est obligatoire</span>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary mx-3" [disabled]="this.formulaire.invalid">Allons-y !</button>
+  </form>
+
+</div>

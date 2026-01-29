@@ -1,0 +1,23 @@
+<div class="container my-4">
+    <div class="card">
+        <div class="card-body text-center">
+            <h1 class="mb-3">Résultats</h1>
+            <p class="mb-0">Score :</p>
+            <div class="fs-3 fw-bold">{{ score() }} / {{ total() }}</div>
+            <p class="mb-0">Bonnes réponses</p>
+        </div>
+    </div>
+
+    @if (score() === total() && total() > 0) {
+    <div class="text-center mt-3">
+        <img src="gil-cat.gif" alt="Bravo" class="img-fluid" />
+    </div>
+    }
+
+    @if (score() === 0 && total() > 0) {
+    <div class="text-center mt-3">
+        <img src="/lengtu-meh.gif" alt="Perdu" class="img-fluid" />
+    </div>
+    }
+
+</div>
